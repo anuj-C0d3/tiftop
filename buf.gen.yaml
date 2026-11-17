@@ -1,0 +1,15 @@
+version: v2
+plugins:
+  # Go Backend Generation
+  - remote: buf.build/protocolbuffers/go
+    out: .
+    opt: module=my-rpc-app
+  - remote: buf.build/connectrpc/go
+    out: .
+    opt: module=my-rpc-app
+  
+  # Flutter Frontend Generation
+  # - remote: buf.build/protocolbuffers/dart
+  #   out: client_app/lib/gen
+  # - remote: buf.build/connectrpc/dart
+  #   out: client_app/lib/gen
