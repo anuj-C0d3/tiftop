@@ -20,7 +20,7 @@ var (
 		{Name: "complete_address", Type: field.TypeString},
 		{Name: "lt", Type: field.TypeString},
 		{Name: "lg", Type: field.TypeString},
-		{Name: "user_accounts", Type: field.TypeInt},
+		{Name: "user_accounts", Type: field.TypeUUID},
 	}
 	// AccountsTable holds the schema information for the "accounts" table.
 	AccountsTable = &schema.Table{
@@ -38,10 +38,14 @@ var (
 	}
 	// UsersColumns holds the columns for the "users" table.
 	UsersColumns = []*schema.Column{
-		{Name: "id", Type: field.TypeInt, Increment: true},
-		{Name: "name", Type: field.TypeString},
-		{Name: "email", Type: field.TypeString, Unique: true},
-		{Name: "phone", Type: field.TypeString},
+		{Name: "id", Type: field.TypeUUID},
+		{Name: "first_name", Type: field.TypeString, Size: 100},
+		{Name: "last_name", Type: field.TypeString, Size: 100},
+		{Name: "email", Type: field.TypeString, Unique: true, Size: 255},
+		{Name: "phone", Type: field.TypeString, Size: 20},
+		{Name: "role", Type: field.TypeEnum, Enums: []string{"PARTNER", "ADMIN", "RIDER", "CUSTOMER"}, Default: "CUSTOMER"},
+		{Name: "created_at", Type: field.TypeTime},
+		{Name: "updated_at", Type: field.TypeTime},
 	}
 	// UsersTable holds the schema information for the "users" table.
 	UsersTable = &schema.Table{

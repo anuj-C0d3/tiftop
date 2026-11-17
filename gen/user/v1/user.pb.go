@@ -27,7 +27,8 @@ type UserRole int32
 const (
 	UserRole_CUSTOMER UserRole = 0
 	UserRole_PARTNER  UserRole = 1
-	UserRole_RIDER    UserRole = 2
+	UserRole_ADMIN    UserRole = 2
+	UserRole_RIDER    UserRole = 3
 )
 
 // Enum value maps for UserRole.
@@ -35,12 +36,14 @@ var (
 	UserRole_name = map[int32]string{
 		0: "CUSTOMER",
 		1: "PARTNER",
-		2: "RIDER",
+		2: "ADMIN",
+		3: "RIDER",
 	}
 	UserRole_value = map[string]int32{
 		"CUSTOMER": 0,
 		"PARTNER":  1,
-		"RIDER":    2,
+		"ADMIN":    2,
+		"RIDER":    3,
 	}
 )
 
@@ -463,11 +466,12 @@ const file_proto_user_v1_user_proto_rawDesc = "" +
 	"\n" +
 	"\b_profile\"#\n" +
 	"\x11DeleteUserRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id*0\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id*;\n" +
 	"\bUserRole\x12\f\n" +
 	"\bCUSTOMER\x10\x00\x12\v\n" +
 	"\aPARTNER\x10\x01\x12\t\n" +
-	"\x05RIDER\x10\x022\xc1\x01\n" +
+	"\x05ADMIN\x10\x02\x12\t\n" +
+	"\x05RIDER\x10\x032\xc1\x01\n" +
 	"\vUserService\x127\n" +
 	"\n" +
 	"CreateUser\x12\x1a.user.v1.CreateUserRequest\x1a\r.user.v1.User\x127\n" +

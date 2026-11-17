@@ -11,6 +11,7 @@ import (
 
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
+	"github.com/google/uuid"
 )
 
 // AccountCreate is the builder for creating a Account entity.
@@ -75,7 +76,7 @@ func (_c *AccountCreate) SetLg(v string) *AccountCreate {
 }
 
 // SetOwnerID sets the "owner" edge to the User entity by ID.
-func (_c *AccountCreate) SetOwnerID(id int) *AccountCreate {
+func (_c *AccountCreate) SetOwnerID(id uuid.UUID) *AccountCreate {
 	_c.mutation.SetOwnerID(id)
 	return _c
 }
@@ -219,7 +220,7 @@ func (_c *AccountCreate) createSpec() (*Account, *sqlgraph.CreateSpec) {
 			Columns: []string{account.OwnerColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IDSpec: sqlgraph.NewFieldSpec(user.FieldID, field.TypeInt),
+				IDSpec: sqlgraph.NewFieldSpec(user.FieldID, field.TypeUUID),
 			},
 		}
 		for _, k := range nodes {

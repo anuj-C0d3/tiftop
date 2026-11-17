@@ -5,7 +5,8 @@ import "google/protobuf/empty.proto";
 enum UserRole {
     CUSTOMER = 0;
     PARTNER = 1;
-    RIDER = 2;
+    ADMIN = 2;
+    RIDER = 3;
 }
 
 message User{
