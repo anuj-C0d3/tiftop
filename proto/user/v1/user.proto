@@ -16,7 +16,7 @@ message User{
     string phone = 4;
     string email = 5;
     UserRole role = 6; 
-    optional ProfilePicture profile = 7;
+    optional string profile_picture_url = 7;
 }
 
 message ProfilePicture{

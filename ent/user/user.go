@@ -24,6 +24,8 @@ const (
 	FieldEmail = "email"
 	// FieldPhone holds the string denoting the phone field in the database.
 	FieldPhone = "phone"
+	// FieldProfilePictureURL holds the string denoting the profile_picture_url field in the database.
+	FieldProfilePictureURL = "profile_picture_url"
 	// FieldRole holds the string denoting the role field in the database.
 	FieldRole = "role"
 	// FieldCreatedAt holds the string denoting the created_at field in the database.
@@ -50,6 +52,7 @@ var Columns = []string{
 	FieldLastName,
 	FieldEmail,
 	FieldPhone,
+	FieldProfilePictureURL,
 	FieldRole,
 	FieldCreatedAt,
 	FieldUpdatedAt,
@@ -138,6 +141,11 @@ func ByEmail(opts ...sql.OrderTermOption) OrderOption {
 // ByPhone orders the results by the phone field.
 func ByPhone(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldPhone, opts...).ToFunc()
+}
+
+// ByProfilePictureURL orders the results by the profile_picture_url field.
+func ByProfilePictureURL(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldProfilePictureURL, opts...).ToFunc()
 }
 
 // ByRole orders the results by the role field.

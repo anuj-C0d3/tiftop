@@ -46,6 +46,12 @@ func (_c *UserCreate) SetPhone(v string) *UserCreate {
 	return _c
 }
 
+// SetProfilePictureURL sets the "profile_picture_url" field.
+func (_c *UserCreate) SetProfilePictureURL(v string) *UserCreate {
+	_c.mutation.SetProfilePictureURL(v)
+	return _c
+}
+
 // SetRole sets the "role" field.
 func (_c *UserCreate) SetRole(v user.Role) *UserCreate {
 	_c.mutation.SetRole(v)
@@ -204,6 +210,9 @@ func (_c *UserCreate) check() error {
 			return &ValidationError{Name: "phone", err: fmt.Errorf(`ent: validator failed for field "User.phone": %w`, err)}
 		}
 	}
+	if _, ok := _c.mutation.ProfilePictureURL(); !ok {
+		return &ValidationError{Name: "profile_picture_url", err: errors.New(`ent: missing required field "User.profile_picture_url"`)}
+	}
 	if _, ok := _c.mutation.Role(); !ok {
 		return &ValidationError{Name: "role", err: errors.New(`ent: missing required field "User.role"`)}
 	}
@@ -268,6 +277,10 @@ func (_c *UserCreate) createSpec() (*User, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.Phone(); ok {
 		_spec.SetField(user.FieldPhone, field.TypeString, value)
 		_node.Phone = value
+	}
+	if value, ok := _c.mutation.ProfilePictureURL(); ok {
+		_spec.SetField(user.FieldProfilePictureURL, field.TypeString, value)
+		_node.ProfilePictureURL = &value
 	}
 	if value, ok := _c.mutation.Role(); ok {
 		_spec.SetField(user.FieldRole, field.TypeEnum, value)

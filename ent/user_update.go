@@ -85,6 +85,20 @@ func (_u *UserUpdate) SetNillablePhone(v *string) *UserUpdate {
 	return _u
 }
 
+// SetProfilePictureURL sets the "profile_picture_url" field.
+func (_u *UserUpdate) SetProfilePictureURL(v string) *UserUpdate {
+	_u.mutation.SetProfilePictureURL(v)
+	return _u
+}
+
+// SetNillableProfilePictureURL sets the "profile_picture_url" field if the given value is not nil.
+func (_u *UserUpdate) SetNillableProfilePictureURL(v *string) *UserUpdate {
+	if v != nil {
+		_u.SetProfilePictureURL(*v)
+	}
+	return _u
+}
+
 // SetRole sets the "role" field.
 func (_u *UserUpdate) SetRole(v user.Role) *UserUpdate {
 	_u.mutation.SetRole(v)
@@ -236,6 +250,9 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.Phone(); ok {
 		_spec.SetField(user.FieldPhone, field.TypeString, value)
 	}
+	if value, ok := _u.mutation.ProfilePictureURL(); ok {
+		_spec.SetField(user.FieldProfilePictureURL, field.TypeString, value)
+	}
 	if value, ok := _u.mutation.Role(); ok {
 		_spec.SetField(user.FieldRole, field.TypeEnum, value)
 	}
@@ -359,6 +376,20 @@ func (_u *UserUpdateOne) SetPhone(v string) *UserUpdateOne {
 func (_u *UserUpdateOne) SetNillablePhone(v *string) *UserUpdateOne {
 	if v != nil {
 		_u.SetPhone(*v)
+	}
+	return _u
+}
+
+// SetProfilePictureURL sets the "profile_picture_url" field.
+func (_u *UserUpdateOne) SetProfilePictureURL(v string) *UserUpdateOne {
+	_u.mutation.SetProfilePictureURL(v)
+	return _u
+}
+
+// SetNillableProfilePictureURL sets the "profile_picture_url" field if the given value is not nil.
+func (_u *UserUpdateOne) SetNillableProfilePictureURL(v *string) *UserUpdateOne {
+	if v != nil {
+		_u.SetProfilePictureURL(*v)
 	}
 	return _u
 }
@@ -543,6 +574,9 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	}
 	if value, ok := _u.mutation.Phone(); ok {
 		_spec.SetField(user.FieldPhone, field.TypeString, value)
+	}
+	if value, ok := _u.mutation.ProfilePictureURL(); ok {
+		_spec.SetField(user.FieldProfilePictureURL, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.Role(); ok {
 		_spec.SetField(user.FieldRole, field.TypeEnum, value)
