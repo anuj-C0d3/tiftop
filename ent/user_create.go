@@ -52,6 +52,14 @@ func (_c *UserCreate) SetProfilePictureURL(v string) *UserCreate {
 	return _c
 }
 
+// SetNillableProfilePictureURL sets the "profile_picture_url" field if the given value is not nil.
+func (_c *UserCreate) SetNillableProfilePictureURL(v *string) *UserCreate {
+	if v != nil {
+		_c.SetProfilePictureURL(*v)
+	}
+	return _c
+}
+
 // SetRole sets the "role" field.
 func (_c *UserCreate) SetRole(v user.Role) *UserCreate {
 	_c.mutation.SetRole(v)
@@ -209,9 +217,6 @@ func (_c *UserCreate) check() error {
 		if err := user.PhoneValidator(v); err != nil {
 			return &ValidationError{Name: "phone", err: fmt.Errorf(`ent: validator failed for field "User.phone": %w`, err)}
 		}
-	}
-	if _, ok := _c.mutation.ProfilePictureURL(); !ok {
-		return &ValidationError{Name: "profile_picture_url", err: errors.New(`ent: missing required field "User.profile_picture_url"`)}
 	}
 	if _, ok := _c.mutation.Role(); !ok {
 		return &ValidationError{Name: "role", err: errors.New(`ent: missing required field "User.role"`)}

@@ -43,7 +43,7 @@ var (
 		{Name: "last_name", Type: field.TypeString, Size: 100},
 		{Name: "email", Type: field.TypeString, Unique: true, Size: 255},
 		{Name: "phone", Type: field.TypeString, Size: 20},
-		{Name: "profile_picture_url", Type: field.TypeString},
+		{Name: "profile_picture_url", Type: field.TypeString, Nullable: true},
 		{Name: "role", Type: field.TypeEnum, Enums: []string{"PARTNER", "ADMIN", "RIDER", "CUSTOMER"}, Default: "CUSTOMER"},
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},

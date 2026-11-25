@@ -38,7 +38,7 @@ func (User) Fields() []ent.Field {
 		field.String("phone").
 			NotEmpty().
 			MaxLen(20),
-		field.String("profile_picture_url").Nillable(),
+		field.String("profile_picture_url").Optional().Nillable(),
 
 		// 5. Enum Fixes: Fixed "COSTOMER" typo and changed "PARTNERS" to singular "PARTNER"
 		field.Enum("role").

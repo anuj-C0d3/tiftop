@@ -406,6 +406,16 @@ func ProfilePictureURLHasSuffix(v string) predicate.User {
 	return predicate.User(sql.FieldHasSuffix(FieldProfilePictureURL, v))
 }
 
+// ProfilePictureURLIsNil applies the IsNil predicate on the "profile_picture_url" field.
+func ProfilePictureURLIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldProfilePictureURL))
+}
+
+// ProfilePictureURLNotNil applies the NotNil predicate on the "profile_picture_url" field.
+func ProfilePictureURLNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldProfilePictureURL))
+}
+
 // ProfilePictureURLEqualFold applies the EqualFold predicate on the "profile_picture_url" field.
 func ProfilePictureURLEqualFold(v string) predicate.User {
 	return predicate.User(sql.FieldEqualFold(FieldProfilePictureURL, v))

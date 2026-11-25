@@ -15,7 +15,7 @@ func (s *UserService) DeleteUser(ctx context.Context, req *userv1.DeleteUserRequ
 	}
 	id, err := uuid.Parse(req.Id);
 	if err!= nil{
-		fmt.Errorf("User id cannot be parsed: %w", err);
+		return nil, fmt.Errorf("user id cannot be parsed: %w", err)
 	}
 	usr := s.store.User.DeleteOneID(id);
 	if usr != nil {

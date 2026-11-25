@@ -99,6 +99,12 @@ func (_u *UserUpdate) SetNillableProfilePictureURL(v *string) *UserUpdate {
 	return _u
 }
 
+// ClearProfilePictureURL clears the value of the "profile_picture_url" field.
+func (_u *UserUpdate) ClearProfilePictureURL() *UserUpdate {
+	_u.mutation.ClearProfilePictureURL()
+	return _u
+}
+
 // SetRole sets the "role" field.
 func (_u *UserUpdate) SetRole(v user.Role) *UserUpdate {
 	_u.mutation.SetRole(v)
@@ -253,6 +259,9 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if value, ok := _u.mutation.ProfilePictureURL(); ok {
 		_spec.SetField(user.FieldProfilePictureURL, field.TypeString, value)
 	}
+	if _u.mutation.ProfilePictureURLCleared() {
+		_spec.ClearField(user.FieldProfilePictureURL, field.TypeString)
+	}
 	if value, ok := _u.mutation.Role(); ok {
 		_spec.SetField(user.FieldRole, field.TypeEnum, value)
 	}
@@ -391,6 +400,12 @@ func (_u *UserUpdateOne) SetNillableProfilePictureURL(v *string) *UserUpdateOne 
 	if v != nil {
 		_u.SetProfilePictureURL(*v)
 	}
+	return _u
+}
+
+// ClearProfilePictureURL clears the value of the "profile_picture_url" field.
+func (_u *UserUpdateOne) ClearProfilePictureURL() *UserUpdateOne {
+	_u.mutation.ClearProfilePictureURL()
 	return _u
 }
 
@@ -577,6 +592,9 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	}
 	if value, ok := _u.mutation.ProfilePictureURL(); ok {
 		_spec.SetField(user.FieldProfilePictureURL, field.TypeString, value)
+	}
+	if _u.mutation.ProfilePictureURLCleared() {
+		_spec.ClearField(user.FieldProfilePictureURL, field.TypeString)
 	}
 	if value, ok := _u.mutation.Role(); ok {
 		_spec.SetField(user.FieldRole, field.TypeEnum, value)

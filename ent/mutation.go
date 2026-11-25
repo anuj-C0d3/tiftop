@@ -1157,9 +1157,22 @@ func (m *UserMutation) OldProfilePictureURL(ctx context.Context) (v *string, err
 	return oldValue.ProfilePictureURL, nil
 }
 
+// ClearProfilePictureURL clears the value of the "profile_picture_url" field.
+func (m *UserMutation) ClearProfilePictureURL() {
+	m.profile_picture_url = nil
+	m.clearedFields[user.FieldProfilePictureURL] = struct{}{}
+}
+
+// ProfilePictureURLCleared returns if the "profile_picture_url" field was cleared in this mutation.
+func (m *UserMutation) ProfilePictureURLCleared() bool {
+	_, ok := m.clearedFields[user.FieldProfilePictureURL]
+	return ok
+}
+
 // ResetProfilePictureURL resets all changes to the "profile_picture_url" field.
 func (m *UserMutation) ResetProfilePictureURL() {
 	m.profile_picture_url = nil
+	delete(m.clearedFields, user.FieldProfilePictureURL)
 }
 
 // SetRole sets the "role" field.
@@ -1526,7 +1539,11 @@ func (m *UserMutation) AddField(name string, value ent.Value) error {
 // ClearedFields returns all nullable fields that were cleared during this
 // mutation.
 func (m *UserMutation) ClearedFields() []string {
-	return nil
+	var fields []string
+	if m.FieldCleared(user.FieldProfilePictureURL) {
+		fields = append(fields, user.FieldProfilePictureURL)
+	}
+	return fields
 }
 
 // FieldCleared returns a boolean indicating if a field with the given name was
@@ -1539,6 +1556,11 @@ func (m *UserMutation) FieldCleared(name string) bool {
 // ClearField clears the value of the field with the given name. It returns an
 // error if the field is not defined in the schema.
 func (m *UserMutation) ClearField(name string) error {
+	switch name {
+	case user.FieldProfilePictureURL:
+		m.ClearProfilePictureURL()
+		return nil
+	}
 	return fmt.Errorf("unknown User nullable field %s", name)
 }
 

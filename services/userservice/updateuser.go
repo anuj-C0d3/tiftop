@@ -6,5 +6,6 @@ import (
 )
 
 func (s *UserService) UpdateUser(ctx context.Context, req *userv1.UpdateUserRequest) (*userv1.User, error) {
+	
 	return nil, nil;
 }
