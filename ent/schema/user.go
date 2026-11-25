@@ -45,6 +45,20 @@ func (User) Fields() []ent.Field {
 			Values("PARTNER", "ADMIN", "RIDER", "CUSTOMER").
 			Default("CUSTOMER"),
 
+		field.String("password_hash").
+		Optional().
+		Nillable().
+		Sensitive(),
+
+		field.String("google_id").
+		Optional().
+		Nillable().
+		Unique(),
+
+		field.Enum("auth_provider").
+		Values("LOCAL", "GOOGLE").
+		Default("LOCAL"),
+
 		// 6. Timestamps (Consider moving these to an ent.Mixin for reusability)
 		field.Time("created_at").
 			Default(time.Now).

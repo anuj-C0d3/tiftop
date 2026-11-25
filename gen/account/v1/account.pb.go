@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        (unknown)
-// source: proto/account/v1/account.proto
+// source: account/v1/account.proto
 
 package accountv1
 
@@ -37,7 +37,7 @@ type Address struct {
 
 func (x *Address) Reset() {
 	*x = Address{}
-	mi := &file_proto_account_v1_account_proto_msgTypes[0]
+	mi := &file_account_v1_account_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -49,7 +49,7 @@ func (x *Address) String() string {
 func (*Address) ProtoMessage() {}
 
 func (x *Address) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_account_v1_account_proto_msgTypes[0]
+	mi := &file_account_v1_account_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -62,7 +62,7 @@ func (x *Address) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Address.ProtoReflect.Descriptor instead.
 func (*Address) Descriptor() ([]byte, []int) {
-	return file_proto_account_v1_account_proto_rawDescGZIP(), []int{0}
+	return file_account_v1_account_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Address) GetFirstLine() string {
@@ -135,7 +135,7 @@ type CreateAccountRequest struct {
 
 func (x *CreateAccountRequest) Reset() {
 	*x = CreateAccountRequest{}
-	mi := &file_proto_account_v1_account_proto_msgTypes[1]
+	mi := &file_account_v1_account_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -147,7 +147,7 @@ func (x *CreateAccountRequest) String() string {
 func (*CreateAccountRequest) ProtoMessage() {}
 
 func (x *CreateAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_account_v1_account_proto_msgTypes[1]
+	mi := &file_account_v1_account_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -160,7 +160,7 @@ func (x *CreateAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAccountRequest.ProtoReflect.Descriptor instead.
 func (*CreateAccountRequest) Descriptor() ([]byte, []int) {
-	return file_proto_account_v1_account_proto_rawDescGZIP(), []int{1}
+	return file_account_v1_account_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *CreateAccountRequest) GetOwnerName() string {
@@ -194,7 +194,7 @@ type CreateAccountResponse struct {
 
 func (x *CreateAccountResponse) Reset() {
 	*x = CreateAccountResponse{}
-	mi := &file_proto_account_v1_account_proto_msgTypes[2]
+	mi := &file_account_v1_account_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -206,7 +206,7 @@ func (x *CreateAccountResponse) String() string {
 func (*CreateAccountResponse) ProtoMessage() {}
 
 func (x *CreateAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_account_v1_account_proto_msgTypes[2]
+	mi := &file_account_v1_account_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -219,7 +219,7 @@ func (x *CreateAccountResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAccountResponse.ProtoReflect.Descriptor instead.
 func (*CreateAccountResponse) Descriptor() ([]byte, []int) {
-	return file_proto_account_v1_account_proto_rawDescGZIP(), []int{2}
+	return file_account_v1_account_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *CreateAccountResponse) GetAccountId() int64 {
@@ -229,11 +229,11 @@ func (x *CreateAccountResponse) GetAccountId() int64 {
 	return 0
 }
 
-var File_proto_account_v1_account_proto protoreflect.FileDescriptor
+var File_account_v1_account_proto protoreflect.FileDescriptor
 
-const file_proto_account_v1_account_proto_rawDesc = "" +
+const file_account_v1_account_proto_rawDesc = "" +
 	"\n" +
-	"\x1eproto/account/v1/account.proto\x12\n" +
+	"\x18account/v1/account.proto\x12\n" +
 	"account.v1\"\xd8\x01\n" +
 	"\aAddress\x12\x1d\n" +
 	"\n" +
@@ -258,24 +258,24 @@ const file_proto_account_v1_account_proto_rawDesc = "" +
 	"\rCreateAccount\x12 .account.v1.CreateAccountRequest\x1a!.account.v1.CreateAccountResponseB%Z#my-rpc-app/gen/account/v1;accountv1b\x06proto3"
 
 var (
-	file_proto_account_v1_account_proto_rawDescOnce sync.Once
-	file_proto_account_v1_account_proto_rawDescData []byte
+	file_account_v1_account_proto_rawDescOnce sync.Once
+	file_account_v1_account_proto_rawDescData []byte
 )
 
-func file_proto_account_v1_account_proto_rawDescGZIP() []byte {
-	file_proto_account_v1_account_proto_rawDescOnce.Do(func() {
-		file_proto_account_v1_account_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_proto_account_v1_account_proto_rawDesc), len(file_proto_account_v1_account_proto_rawDesc)))
+func file_account_v1_account_proto_rawDescGZIP() []byte {
+	file_account_v1_account_proto_rawDescOnce.Do(func() {
+		file_account_v1_account_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_account_v1_account_proto_rawDesc), len(file_account_v1_account_proto_rawDesc)))
 	})
-	return file_proto_account_v1_account_proto_rawDescData
+	return file_account_v1_account_proto_rawDescData
 }
 
-var file_proto_account_v1_account_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_proto_account_v1_account_proto_goTypes = []any{
+var file_account_v1_account_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_account_v1_account_proto_goTypes = []any{
 	(*Address)(nil),               // 0: account.v1.Address
 	(*CreateAccountRequest)(nil),  // 1: account.v1.CreateAccountRequest
 	(*CreateAccountResponse)(nil), // 2: account.v1.CreateAccountResponse
 }
-var file_proto_account_v1_account_proto_depIdxs = []int32{
+var file_account_v1_account_proto_depIdxs = []int32{
 	0, // 0: account.v1.CreateAccountRequest.location:type_name -> account.v1.Address
 	1, // 1: account.v1.AccountService.CreateAccount:input_type -> account.v1.CreateAccountRequest
 	2, // 2: account.v1.AccountService.CreateAccount:output_type -> account.v1.CreateAccountResponse
@@ -286,26 +286,26 @@ var file_proto_account_v1_account_proto_depIdxs = []int32{
 	0, // [0:1] is the sub-list for field type_name
 }
 
-func init() { file_proto_account_v1_account_proto_init() }
-func file_proto_account_v1_account_proto_init() {
-	if File_proto_account_v1_account_proto != nil {
+func init() { file_account_v1_account_proto_init() }
+func file_account_v1_account_proto_init() {
+	if File_account_v1_account_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_account_v1_account_proto_rawDesc), len(file_proto_account_v1_account_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_account_v1_account_proto_rawDesc), len(file_account_v1_account_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_proto_account_v1_account_proto_goTypes,
-		DependencyIndexes: file_proto_account_v1_account_proto_depIdxs,
-		MessageInfos:      file_proto_account_v1_account_proto_msgTypes,
+		GoTypes:           file_account_v1_account_proto_goTypes,
+		DependencyIndexes: file_account_v1_account_proto_depIdxs,
+		MessageInfos:      file_account_v1_account_proto_msgTypes,
 	}.Build()
-	File_proto_account_v1_account_proto = out.File
-	file_proto_account_v1_account_proto_goTypes = nil
-	file_proto_account_v1_account_proto_depIdxs = nil
+	File_account_v1_account_proto = out.File
+	file_account_v1_account_proto_goTypes = nil
+	file_account_v1_account_proto_depIdxs = nil
 }
