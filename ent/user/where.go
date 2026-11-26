@@ -81,6 +81,16 @@ func ProfilePictureURL(v string) predicate.User {
 	return predicate.User(sql.FieldEQ(FieldProfilePictureURL, v))
 }
 
+// PasswordHash applies equality check predicate on the "password_hash" field. It's identical to PasswordHashEQ.
+func PasswordHash(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPasswordHash, v))
+}
+
+// GoogleID applies equality check predicate on the "google_id" field. It's identical to GoogleIDEQ.
+func GoogleID(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldGoogleID, v))
+}
+
 // CreatedAt applies equality check predicate on the "created_at" field. It's identical to CreatedAtEQ.
 func CreatedAt(v time.Time) predicate.User {
 	return predicate.User(sql.FieldEQ(FieldCreatedAt, v))
@@ -444,6 +454,176 @@ func RoleIn(vs ...Role) predicate.User {
 // RoleNotIn applies the NotIn predicate on the "role" field.
 func RoleNotIn(vs ...Role) predicate.User {
 	return predicate.User(sql.FieldNotIn(FieldRole, vs...))
+}
+
+// PasswordHashEQ applies the EQ predicate on the "password_hash" field.
+func PasswordHashEQ(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldPasswordHash, v))
+}
+
+// PasswordHashNEQ applies the NEQ predicate on the "password_hash" field.
+func PasswordHashNEQ(v string) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldPasswordHash, v))
+}
+
+// PasswordHashIn applies the In predicate on the "password_hash" field.
+func PasswordHashIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldIn(FieldPasswordHash, vs...))
+}
+
+// PasswordHashNotIn applies the NotIn predicate on the "password_hash" field.
+func PasswordHashNotIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldPasswordHash, vs...))
+}
+
+// PasswordHashGT applies the GT predicate on the "password_hash" field.
+func PasswordHashGT(v string) predicate.User {
+	return predicate.User(sql.FieldGT(FieldPasswordHash, v))
+}
+
+// PasswordHashGTE applies the GTE predicate on the "password_hash" field.
+func PasswordHashGTE(v string) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldPasswordHash, v))
+}
+
+// PasswordHashLT applies the LT predicate on the "password_hash" field.
+func PasswordHashLT(v string) predicate.User {
+	return predicate.User(sql.FieldLT(FieldPasswordHash, v))
+}
+
+// PasswordHashLTE applies the LTE predicate on the "password_hash" field.
+func PasswordHashLTE(v string) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldPasswordHash, v))
+}
+
+// PasswordHashContains applies the Contains predicate on the "password_hash" field.
+func PasswordHashContains(v string) predicate.User {
+	return predicate.User(sql.FieldContains(FieldPasswordHash, v))
+}
+
+// PasswordHashHasPrefix applies the HasPrefix predicate on the "password_hash" field.
+func PasswordHashHasPrefix(v string) predicate.User {
+	return predicate.User(sql.FieldHasPrefix(FieldPasswordHash, v))
+}
+
+// PasswordHashHasSuffix applies the HasSuffix predicate on the "password_hash" field.
+func PasswordHashHasSuffix(v string) predicate.User {
+	return predicate.User(sql.FieldHasSuffix(FieldPasswordHash, v))
+}
+
+// PasswordHashIsNil applies the IsNil predicate on the "password_hash" field.
+func PasswordHashIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldPasswordHash))
+}
+
+// PasswordHashNotNil applies the NotNil predicate on the "password_hash" field.
+func PasswordHashNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldPasswordHash))
+}
+
+// PasswordHashEqualFold applies the EqualFold predicate on the "password_hash" field.
+func PasswordHashEqualFold(v string) predicate.User {
+	return predicate.User(sql.FieldEqualFold(FieldPasswordHash, v))
+}
+
+// PasswordHashContainsFold applies the ContainsFold predicate on the "password_hash" field.
+func PasswordHashContainsFold(v string) predicate.User {
+	return predicate.User(sql.FieldContainsFold(FieldPasswordHash, v))
+}
+
+// GoogleIDEQ applies the EQ predicate on the "google_id" field.
+func GoogleIDEQ(v string) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldGoogleID, v))
+}
+
+// GoogleIDNEQ applies the NEQ predicate on the "google_id" field.
+func GoogleIDNEQ(v string) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldGoogleID, v))
+}
+
+// GoogleIDIn applies the In predicate on the "google_id" field.
+func GoogleIDIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldIn(FieldGoogleID, vs...))
+}
+
+// GoogleIDNotIn applies the NotIn predicate on the "google_id" field.
+func GoogleIDNotIn(vs ...string) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldGoogleID, vs...))
+}
+
+// GoogleIDGT applies the GT predicate on the "google_id" field.
+func GoogleIDGT(v string) predicate.User {
+	return predicate.User(sql.FieldGT(FieldGoogleID, v))
+}
+
+// GoogleIDGTE applies the GTE predicate on the "google_id" field.
+func GoogleIDGTE(v string) predicate.User {
+	return predicate.User(sql.FieldGTE(FieldGoogleID, v))
+}
+
+// GoogleIDLT applies the LT predicate on the "google_id" field.
+func GoogleIDLT(v string) predicate.User {
+	return predicate.User(sql.FieldLT(FieldGoogleID, v))
+}
+
+// GoogleIDLTE applies the LTE predicate on the "google_id" field.
+func GoogleIDLTE(v string) predicate.User {
+	return predicate.User(sql.FieldLTE(FieldGoogleID, v))
+}
+
+// GoogleIDContains applies the Contains predicate on the "google_id" field.
+func GoogleIDContains(v string) predicate.User {
+	return predicate.User(sql.FieldContains(FieldGoogleID, v))
+}
+
+// GoogleIDHasPrefix applies the HasPrefix predicate on the "google_id" field.
+func GoogleIDHasPrefix(v string) predicate.User {
+	return predicate.User(sql.FieldHasPrefix(FieldGoogleID, v))
+}
+
+// GoogleIDHasSuffix applies the HasSuffix predicate on the "google_id" field.
+func GoogleIDHasSuffix(v string) predicate.User {
+	return predicate.User(sql.FieldHasSuffix(FieldGoogleID, v))
+}
+
+// GoogleIDIsNil applies the IsNil predicate on the "google_id" field.
+func GoogleIDIsNil() predicate.User {
+	return predicate.User(sql.FieldIsNull(FieldGoogleID))
+}
+
+// GoogleIDNotNil applies the NotNil predicate on the "google_id" field.
+func GoogleIDNotNil() predicate.User {
+	return predicate.User(sql.FieldNotNull(FieldGoogleID))
+}
+
+// GoogleIDEqualFold applies the EqualFold predicate on the "google_id" field.
+func GoogleIDEqualFold(v string) predicate.User {
+	return predicate.User(sql.FieldEqualFold(FieldGoogleID, v))
+}
+
+// GoogleIDContainsFold applies the ContainsFold predicate on the "google_id" field.
+func GoogleIDContainsFold(v string) predicate.User {
+	return predicate.User(sql.FieldContainsFold(FieldGoogleID, v))
+}
+
+// AuthProviderEQ applies the EQ predicate on the "auth_provider" field.
+func AuthProviderEQ(v AuthProvider) predicate.User {
+	return predicate.User(sql.FieldEQ(FieldAuthProvider, v))
+}
+
+// AuthProviderNEQ applies the NEQ predicate on the "auth_provider" field.
+func AuthProviderNEQ(v AuthProvider) predicate.User {
+	return predicate.User(sql.FieldNEQ(FieldAuthProvider, v))
+}
+
+// AuthProviderIn applies the In predicate on the "auth_provider" field.
+func AuthProviderIn(vs ...AuthProvider) predicate.User {
+	return predicate.User(sql.FieldIn(FieldAuthProvider, vs...))
+}
+
+// AuthProviderNotIn applies the NotIn predicate on the "auth_provider" field.
+func AuthProviderNotIn(vs ...AuthProvider) predicate.User {
+	return predicate.User(sql.FieldNotIn(FieldAuthProvider, vs...))
 }
 
 // CreatedAtEQ applies the EQ predicate on the "created_at" field.

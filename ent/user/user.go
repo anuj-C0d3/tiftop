@@ -28,6 +28,12 @@ const (
 	FieldProfilePictureURL = "profile_picture_url"
 	// FieldRole holds the string denoting the role field in the database.
 	FieldRole = "role"
+	// FieldPasswordHash holds the string denoting the password_hash field in the database.
+	FieldPasswordHash = "password_hash"
+	// FieldGoogleID holds the string denoting the google_id field in the database.
+	FieldGoogleID = "google_id"
+	// FieldAuthProvider holds the string denoting the auth_provider field in the database.
+	FieldAuthProvider = "auth_provider"
 	// FieldCreatedAt holds the string denoting the created_at field in the database.
 	FieldCreatedAt = "created_at"
 	// FieldUpdatedAt holds the string denoting the updated_at field in the database.
@@ -54,6 +60,9 @@ var Columns = []string{
 	FieldPhone,
 	FieldProfilePictureURL,
 	FieldRole,
+	FieldPasswordHash,
+	FieldGoogleID,
+	FieldAuthProvider,
 	FieldCreatedAt,
 	FieldUpdatedAt,
 }
@@ -115,6 +124,32 @@ func RoleValidator(r Role) error {
 	}
 }
 
+// AuthProvider defines the type for the "auth_provider" enum field.
+type AuthProvider string
+
+// AuthProviderLOCAL is the default value of the AuthProvider enum.
+const DefaultAuthProvider = AuthProviderLOCAL
+
+// AuthProvider values.
+const (
+	AuthProviderLOCAL  AuthProvider = "LOCAL"
+	AuthProviderGOOGLE AuthProvider = "GOOGLE"
+)
+
+func (ap AuthProvider) String() string {
+	return string(ap)
+}
+
+// AuthProviderValidator is a validator for the "auth_provider" field enum values. It is called by the builders before save.
+func AuthProviderValidator(ap AuthProvider) error {
+	switch ap {
+	case AuthProviderLOCAL, AuthProviderGOOGLE:
+		return nil
+	default:
+		return fmt.Errorf("user: invalid enum value for auth_provider field: %q", ap)
+	}
+}
+
 // OrderOption defines the ordering options for the User queries.
 type OrderOption func(*sql.Selector)
 
@@ -151,6 +186,21 @@ func ByProfilePictureURL(opts ...sql.OrderTermOption) OrderOption {
 // ByRole orders the results by the role field.
 func ByRole(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldRole, opts...).ToFunc()
+}
+
+// ByPasswordHash orders the results by the password_hash field.
+func ByPasswordHash(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldPasswordHash, opts...).ToFunc()
+}
+
+// ByGoogleID orders the results by the google_id field.
+func ByGoogleID(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldGoogleID, opts...).ToFunc()
+}
+
+// ByAuthProvider orders the results by the auth_provider field.
+func ByAuthProvider(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldAuthProvider, opts...).ToFunc()
 }
 
 // ByCreatedAt orders the results by the created_at field.

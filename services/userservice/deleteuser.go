@@ -3,6 +3,7 @@ package userservice
 import (
 	"context"
 	"fmt"
+	"my-rpc-app/auth"
 	userv1 "my-rpc-app/gen/user/v1"
 
 	"github.com/google/uuid"
@@ -10,6 +11,10 @@ import (
 )
 
 func (s *UserService) DeleteUser(ctx context.Context, req *userv1.DeleteUserRequest) (*emptypb.Empty, error){
+	err := auth.RequireAdmin(ctx);
+	if err!=nil {
+		return nil, err;
+	}
 	if req == nil {
 		return nil, fmt.Errorf("Delete user request cannot be null");
 	}

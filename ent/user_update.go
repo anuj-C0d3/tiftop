@@ -119,6 +119,60 @@ func (_u *UserUpdate) SetNillableRole(v *user.Role) *UserUpdate {
 	return _u
 }
 
+// SetPasswordHash sets the "password_hash" field.
+func (_u *UserUpdate) SetPasswordHash(v string) *UserUpdate {
+	_u.mutation.SetPasswordHash(v)
+	return _u
+}
+
+// SetNillablePasswordHash sets the "password_hash" field if the given value is not nil.
+func (_u *UserUpdate) SetNillablePasswordHash(v *string) *UserUpdate {
+	if v != nil {
+		_u.SetPasswordHash(*v)
+	}
+	return _u
+}
+
+// ClearPasswordHash clears the value of the "password_hash" field.
+func (_u *UserUpdate) ClearPasswordHash() *UserUpdate {
+	_u.mutation.ClearPasswordHash()
+	return _u
+}
+
+// SetGoogleID sets the "google_id" field.
+func (_u *UserUpdate) SetGoogleID(v string) *UserUpdate {
+	_u.mutation.SetGoogleID(v)
+	return _u
+}
+
+// SetNillableGoogleID sets the "google_id" field if the given value is not nil.
+func (_u *UserUpdate) SetNillableGoogleID(v *string) *UserUpdate {
+	if v != nil {
+		_u.SetGoogleID(*v)
+	}
+	return _u
+}
+
+// ClearGoogleID clears the value of the "google_id" field.
+func (_u *UserUpdate) ClearGoogleID() *UserUpdate {
+	_u.mutation.ClearGoogleID()
+	return _u
+}
+
+// SetAuthProvider sets the "auth_provider" field.
+func (_u *UserUpdate) SetAuthProvider(v user.AuthProvider) *UserUpdate {
+	_u.mutation.SetAuthProvider(v)
+	return _u
+}
+
+// SetNillableAuthProvider sets the "auth_provider" field if the given value is not nil.
+func (_u *UserUpdate) SetNillableAuthProvider(v *user.AuthProvider) *UserUpdate {
+	if v != nil {
+		_u.SetAuthProvider(*v)
+	}
+	return _u
+}
+
 // SetUpdatedAt sets the "updated_at" field.
 func (_u *UserUpdate) SetUpdatedAt(v time.Time) *UserUpdate {
 	_u.mutation.SetUpdatedAt(v)
@@ -229,6 +283,11 @@ func (_u *UserUpdate) check() error {
 			return &ValidationError{Name: "role", err: fmt.Errorf(`ent: validator failed for field "User.role": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.AuthProvider(); ok {
+		if err := user.AuthProviderValidator(v); err != nil {
+			return &ValidationError{Name: "auth_provider", err: fmt.Errorf(`ent: validator failed for field "User.auth_provider": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -264,6 +323,21 @@ func (_u *UserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.Role(); ok {
 		_spec.SetField(user.FieldRole, field.TypeEnum, value)
+	}
+	if value, ok := _u.mutation.PasswordHash(); ok {
+		_spec.SetField(user.FieldPasswordHash, field.TypeString, value)
+	}
+	if _u.mutation.PasswordHashCleared() {
+		_spec.ClearField(user.FieldPasswordHash, field.TypeString)
+	}
+	if value, ok := _u.mutation.GoogleID(); ok {
+		_spec.SetField(user.FieldGoogleID, field.TypeString, value)
+	}
+	if _u.mutation.GoogleIDCleared() {
+		_spec.ClearField(user.FieldGoogleID, field.TypeString)
+	}
+	if value, ok := _u.mutation.AuthProvider(); ok {
+		_spec.SetField(user.FieldAuthProvider, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.UpdatedAt(); ok {
 		_spec.SetField(user.FieldUpdatedAt, field.TypeTime, value)
@@ -423,6 +497,60 @@ func (_u *UserUpdateOne) SetNillableRole(v *user.Role) *UserUpdateOne {
 	return _u
 }
 
+// SetPasswordHash sets the "password_hash" field.
+func (_u *UserUpdateOne) SetPasswordHash(v string) *UserUpdateOne {
+	_u.mutation.SetPasswordHash(v)
+	return _u
+}
+
+// SetNillablePasswordHash sets the "password_hash" field if the given value is not nil.
+func (_u *UserUpdateOne) SetNillablePasswordHash(v *string) *UserUpdateOne {
+	if v != nil {
+		_u.SetPasswordHash(*v)
+	}
+	return _u
+}
+
+// ClearPasswordHash clears the value of the "password_hash" field.
+func (_u *UserUpdateOne) ClearPasswordHash() *UserUpdateOne {
+	_u.mutation.ClearPasswordHash()
+	return _u
+}
+
+// SetGoogleID sets the "google_id" field.
+func (_u *UserUpdateOne) SetGoogleID(v string) *UserUpdateOne {
+	_u.mutation.SetGoogleID(v)
+	return _u
+}
+
+// SetNillableGoogleID sets the "google_id" field if the given value is not nil.
+func (_u *UserUpdateOne) SetNillableGoogleID(v *string) *UserUpdateOne {
+	if v != nil {
+		_u.SetGoogleID(*v)
+	}
+	return _u
+}
+
+// ClearGoogleID clears the value of the "google_id" field.
+func (_u *UserUpdateOne) ClearGoogleID() *UserUpdateOne {
+	_u.mutation.ClearGoogleID()
+	return _u
+}
+
+// SetAuthProvider sets the "auth_provider" field.
+func (_u *UserUpdateOne) SetAuthProvider(v user.AuthProvider) *UserUpdateOne {
+	_u.mutation.SetAuthProvider(v)
+	return _u
+}
+
+// SetNillableAuthProvider sets the "auth_provider" field if the given value is not nil.
+func (_u *UserUpdateOne) SetNillableAuthProvider(v *user.AuthProvider) *UserUpdateOne {
+	if v != nil {
+		_u.SetAuthProvider(*v)
+	}
+	return _u
+}
+
 // SetUpdatedAt sets the "updated_at" field.
 func (_u *UserUpdateOne) SetUpdatedAt(v time.Time) *UserUpdateOne {
 	_u.mutation.SetUpdatedAt(v)
@@ -546,6 +674,11 @@ func (_u *UserUpdateOne) check() error {
 			return &ValidationError{Name: "role", err: fmt.Errorf(`ent: validator failed for field "User.role": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.AuthProvider(); ok {
+		if err := user.AuthProviderValidator(v); err != nil {
+			return &ValidationError{Name: "auth_provider", err: fmt.Errorf(`ent: validator failed for field "User.auth_provider": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -598,6 +731,21 @@ func (_u *UserUpdateOne) sqlSave(ctx context.Context) (_node *User, err error) {
 	}
 	if value, ok := _u.mutation.Role(); ok {
 		_spec.SetField(user.FieldRole, field.TypeEnum, value)
+	}
+	if value, ok := _u.mutation.PasswordHash(); ok {
+		_spec.SetField(user.FieldPasswordHash, field.TypeString, value)
+	}
+	if _u.mutation.PasswordHashCleared() {
+		_spec.ClearField(user.FieldPasswordHash, field.TypeString)
+	}
+	if value, ok := _u.mutation.GoogleID(); ok {
+		_spec.SetField(user.FieldGoogleID, field.TypeString, value)
+	}
+	if _u.mutation.GoogleIDCleared() {
+		_spec.ClearField(user.FieldGoogleID, field.TypeString)
+	}
+	if value, ok := _u.mutation.AuthProvider(); ok {
+		_spec.SetField(user.FieldAuthProvider, field.TypeEnum, value)
 	}
 	if value, ok := _u.mutation.UpdatedAt(); ok {
 		_spec.SetField(user.FieldUpdatedAt, field.TypeTime, value)

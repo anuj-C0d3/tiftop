@@ -8,7 +8,7 @@ import (
 )
 
 type RefreshToken struct {
-	*ent.Schema
+	ent.Schema
 }
 
 func (RefreshToken) Fields() []ent.Field{

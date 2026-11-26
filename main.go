@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"my-rpc-app/auth"
 	"my-rpc-app/ent"
 	"my-rpc-app/gen/account/v1/accountv1connect"
 	"my-rpc-app/gen/user/v1/userv1connect"
@@ -56,9 +57,10 @@ func run() error {
 		return fmt.Errorf("Error in creating instance of neon storage: %w", err);
 	}
 	handler := newHandler(client, neonStorage);
+	authMiddleware := auth.NewAuthMiddleware()
 	server := &http.Server{
 		Addr:              ":8080",
-		Handler:           handler,
+		Handler:           authMiddleware.Wrap(handler),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 	log.Printf("server listening on http://localhost%s", server.Addr)

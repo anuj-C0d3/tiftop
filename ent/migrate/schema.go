@@ -36,6 +36,21 @@ var (
 			},
 		},
 	}
+	// RefreshTokensColumns holds the columns for the "refresh_tokens" table.
+	RefreshTokensColumns = []*schema.Column{
+		{Name: "id", Type: field.TypeInt, Increment: true},
+		{Name: "token_hash", Type: field.TypeString, Unique: true},
+		{Name: "user_id", Type: field.TypeString},
+		{Name: "expires_at", Type: field.TypeTime},
+		{Name: "revoked", Type: field.TypeBool, Default: false},
+		{Name: "created_at", Type: field.TypeTime},
+	}
+	// RefreshTokensTable holds the schema information for the "refresh_tokens" table.
+	RefreshTokensTable = &schema.Table{
+		Name:       "refresh_tokens",
+		Columns:    RefreshTokensColumns,
+		PrimaryKey: []*schema.Column{RefreshTokensColumns[0]},
+	}
 	// UsersColumns holds the columns for the "users" table.
 	UsersColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeUUID},
@@ -45,6 +60,9 @@ var (
 		{Name: "phone", Type: field.TypeString, Size: 20},
 		{Name: "profile_picture_url", Type: field.TypeString, Nullable: true},
 		{Name: "role", Type: field.TypeEnum, Enums: []string{"PARTNER", "ADMIN", "RIDER", "CUSTOMER"}, Default: "CUSTOMER"},
+		{Name: "password_hash", Type: field.TypeString, Nullable: true},
+		{Name: "google_id", Type: field.TypeString, Unique: true, Nullable: true},
+		{Name: "auth_provider", Type: field.TypeEnum, Enums: []string{"LOCAL", "GOOGLE"}, Default: "LOCAL"},
 		{Name: "created_at", Type: field.TypeTime},
 		{Name: "updated_at", Type: field.TypeTime},
 	}
@@ -57,6 +75,7 @@ var (
 	// Tables holds all the tables in the schema.
 	Tables = []*schema.Table{
 		AccountsTable,
+		RefreshTokensTable,
 		UsersTable,
 	}
 )

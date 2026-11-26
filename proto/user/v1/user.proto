@@ -35,6 +35,7 @@ message CreateUserRequest{
     string email = 4;
     optional ProfilePicture profile = 5;
     UserRole role = 6;
+    string password = 7;
 }
 message UpdateUserRequest{
     string id = 1;
@@ -42,6 +43,7 @@ message UpdateUserRequest{
     optional string last_name = 3; 
     optional string phone  = 4;
     optional ProfilePicture profile = 5;
+    optional string password = 6;
 }
 message DeleteUserRequest{
     string id = 1;

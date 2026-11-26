@@ -3,48 +3,23 @@ package userservice
 import (
 	"fmt"
 	"my-rpc-app/ent"
-	entuser "my-rpc-app/ent/user"
 	user "my-rpc-app/gen/user/v1"
+	"my-rpc-app/pkg/helpers"
 	"my-rpc-app/storage"
+
+	"connectrpc.com/connect/v2"
+	"golang.org/x/crypto/bcrypt"
 )
 
 type UserService struct {
-	store *ent.Client
+	store  *ent.Client
 	bucket *storage.NeonStorage
 }
 
 func New(store *ent.Client, storage *storage.NeonStorage) *UserService {
 	return &UserService{
-		store: store,
+		store:  store,
 		bucket: storage,
-	}
-}
-func protoRoleToEntRole(role user.UserRole) (entuser.Role, error) {
-	switch role {
-	case user.UserRole_CUSTOMER:
-		return entuser.RoleCUSTOMER, nil
-	case user.UserRole_PARTNER:
-		return entuser.RolePARTNER, nil
-	case user.UserRole_RIDER:
-		return entuser.RoleRIDER, nil
-	case user.UserRole_ADMIN:
-		return entuser.RoleADMIN, nil
-	default:
-		return "", fmt.Errorf("invalid user role: %v", role)
-	}
-}
-
-// Map Ent Enum (string) back to Proto Enum (int).
-func entRoleToProtoRole(role entuser.Role) user.UserRole {
-	switch role {
-	case entuser.RolePARTNER:
-		return user.UserRole_PARTNER
-	case entuser.RoleRIDER:
-		return user.UserRole_RIDER
-	case entuser.RoleADMIN:
-		return user.UserRole_ADMIN
-	default:
-		return user.UserRole_CUSTOMER
 	}
 }
 
@@ -60,6 +35,20 @@ func toProtoUser(u *ent.User) *user.User {
 		LastName:  u.LastName,
 		Phone:     u.Phone,
 		Email:     u.Email,
-		Role:      entRoleToProtoRole(u.Role),
+		Role:      helpers.EntRoleToProtoRole(u.Role),
+		ProfilePictureUrl: u.ProfilePictureURL,
 	}
+}
+
+func validatedHashedPassword(password string) ([]byte, error) {
+	if len(password) < 8 || len(password) > 72 {
+		return nil, connect.NewError(connect.CodeInvalidArgument,
+			fmt.Errorf("password must be between 8 and 72 characters").Error())
+	}
+	hashedBytes, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInternal,
+			fmt.Errorf("failed hashing password: %w", err).Error())
+	}
+	return hashedBytes, nil;
 }
