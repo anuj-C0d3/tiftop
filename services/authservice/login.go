@@ -21,7 +21,7 @@ func (s *AuthService) Login(ctx context.Context, req *authv1.LoginRequest) (*aut
 		return nil, connect.NewError(connect.CodeFailedPrecondition, fmt.Errorf("please sign in with Google").Error())
 	}
 	if err := bcrypt.CompareHashAndPassword([]byte(*u.PasswordHash), []byte(req.Password)); err!=nil {
-		return nil, connect.NewError(connect.CodeUnauthenticated, fmt.Errorf("invalid and password").Error());
+		return nil, connect.NewError(connect.CodeUnauthenticated, fmt.Errorf("invalid email or password").Error());
 	}
 	return s.issueToken(ctx, u)
 }
