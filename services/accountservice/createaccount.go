@@ -2,16 +2,29 @@ package accountservice
 
 import (
 	"context"
+	"encoding/binary"
 	"fmt"
 	"strings"
 
-	"connectrpc.com/connect/v2"
 	entdb "my-rpc-app/ent"
 	accountv1 "my-rpc-app/gen/account/v1"
+
+	"connectrpc.com/connect/v2"
+	"github.com/google/uuid"
 )
 
 type Service struct {
 	client *entdb.Client
+}
+
+func entOwnerUUID(ownerUserID int64) (uuid.UUID, error) {
+	if ownerUserID < 0 {
+		return uuid.Nil, fmt.Errorf("owner user id must be a positive value")
+	}
+
+	var id uuid.UUID
+	binary.BigEndian.PutUint64(id[8:], uint64(ownerUserID))
+	return id, nil
 }
 
 // New returns an account service backed by client.
@@ -22,45 +35,50 @@ func New(client *entdb.Client) *Service {
 // CreateAccount creates an account for an existing user and saves its address.
 func (s *Service) CreateAccount(ctx context.Context, req *accountv1.CreateAccountRequest) (*accountv1.CreateAccountResponse, error) {
 	if req == nil {
-		return nil, connect.NewError(connect.CodeInvalidArgument, "request is required")
+		return nil, connect.NewError(connect.CodeInvalidArgument, "create account request is required")
 	}
-	if req.GetOwnerUserId() <= 0 || req.GetOwnerUserId() > int64(^uint(0)>>1) {
-		return nil, connect.NewError(connect.CodeInvalidArgument, "owner_user_id must be a positive integer")
+	if req.OwnerUserId <= 0 {
+		return nil, connect.NewError(connect.CodeInvalidArgument, "owner user id is required")
 	}
-	if strings.TrimSpace(req.GetOwnerName()) == "" {
-		return nil, connect.NewError(connect.CodeInvalidArgument, "owner_name is required")
+	if strings.TrimSpace(req.OwnerName) == "" {
+		return nil, connect.NewError(connect.CodeInvalidArgument, "owner name is required")
 	}
-	if req.GetLocation() == nil {
-		return nil, connect.NewError(connect.CodeInvalidArgument, "location is required")
+	if req.Location == nil {
+		return nil, connect.NewError(connect.CodeInvalidArgument, "account location is required")
 	}
 	if s == nil || s.client == nil {
-		return nil, connect.NewError(connect.CodeInternal, "account service database client is not configured")
+		return nil, connect.NewError(connect.CodeInternal, "database client is required")
 	}
 
-	owner, err := s.client.User.Get(ctx, int(req.GetOwnerUserId()))
-	if entdb.IsNotFound(err) {
-		return nil, connect.NewError(connect.CodeNotFound, "owner user was not found")
-	}
+	ownerID, err := entOwnerUUID(req.OwnerUserId)
 	if err != nil {
-		return nil, connect.NewError(connect.CodeInternal, "failed to get account owner").WithCause(fmt.Errorf("get account owner: %w", err))
+		return nil, connect.NewError(connect.CodeInvalidArgument, err.Error())
 	}
 
-	location := req.GetLocation()
-	created, err := s.client.Account.Create().
-		SetOwnerName(strings.TrimSpace(req.GetOwnerName())).
-		SetFirstLine(location.GetFirstLine()).
-		SetSecondLine(location.GetSecondLine()).
-		SetCity(location.GetCity()).
-		SetState(location.GetState()).
-		SetCountry(location.GetCountry()).
-		SetCompleteAddress(location.GetCompleteAddress()).
-		SetLt(location.GetLt()).
-		SetLg(location.GetLg()).
+	owner, err := s.client.User.Get(ctx, ownerID)
+	if err != nil {
+		if entdb.IsNotFound(err) {
+			return nil, connect.NewError(connect.CodeNotFound, "owner user not found")
+		}
+		return nil, connect.NewError(connect.CodeInternal, fmt.Sprintf("failed to find owner user: %v", err))
+	}
+
+	location := req.Location
+	account, err := s.client.Account.Create().
 		SetOwner(owner).
+		SetOwnerName(strings.TrimSpace(req.OwnerName)).
+		SetFirstLine(location.FirstLine).
+		SetSecondLine(location.SecondLine).
+		SetCity(location.City).
+		SetState(location.State).
+		SetCountry(location.Country).
+		SetCompleteAddress(location.CompleteAddress).
+		SetLt(location.Lt).
+		SetLg(location.Lg).
 		Save(ctx)
 	if err != nil {
-		return nil, connect.NewError(connect.CodeInternal, "failed to create account").WithCause(fmt.Errorf("create account: %w", err))
+		return nil, connect.NewError(connect.CodeInternal, fmt.Sprintf("failed to create account: %v", err))
 	}
 
-	return &accountv1.CreateAccountResponse{AccountId: int64(created.ID)}, nil
+	return &accountv1.CreateAccountResponse{AccountId: int64(account.ID)}, nil
 }

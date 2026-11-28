@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"my-rpc-app/ent/account"
+	"my-rpc-app/ent/refreshtoken"
 	"my-rpc-app/ent/user"
 	"reflect"
 	"sync"
@@ -74,8 +75,9 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			account.Table: account.ValidColumn,
-			user.Table:    user.ValidColumn,
+			account.Table:      account.ValidColumn,
+			refreshtoken.Table: refreshtoken.ValidColumn,
+			user.Table:         user.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

@@ -10,12 +10,18 @@ import (
 	"strings"
 	"time"
 
-	"connectrpc.com/connect/v2"
-	"connectrpc.com/connect/v2/connecthttp"
+	"my-rpc-app/auth"
 	"my-rpc-app/ent"
 	"my-rpc-app/gen/account/v1/accountv1connect"
+	"my-rpc-app/gen/user/v1/userv1connect"
 	"my-rpc-app/services/accountservice"
+	"my-rpc-app/services/userservice"
+	"my-rpc-app/storage"
 
+	"connectrpc.com/connect/v2"
+	"connectrpc.com/connect/v2/connecthttp"
+
+	"github.com/joho/godotenv"
 	_ "github.com/lib/pq"
 )
 
@@ -26,6 +32,10 @@ func main() {
 }
 
 func run() error {
+	err := godotenv.Load(".env");
+	if err !=nil {
+		return err;
+	}
 	databaseURL := strings.TrimSpace(os.Getenv("DATABASE_URL"))
 	if databaseURL == "" {
 		return errors.New("DATABASE_URL must be set")
@@ -42,10 +52,15 @@ func run() error {
 	if err := client.Schema.Create(migrationCtx); err != nil {
 		return fmt.Errorf("create database schema: %w", err)
 	}
-
+	neonStorage, err := storage.NewNeonStorage(context.Background());
+	if err !=nil {
+		return fmt.Errorf("Error in creating instance of neon storage: %w", err);
+	}
+	handler := newHandler(client, neonStorage);
+	authMiddleware := auth.NewAuthMiddleware()
 	server := &http.Server{
 		Addr:              ":8080",
-		Handler:           newHandler(client),
+		Handler:           authMiddleware.Wrap(handler),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 	log.Printf("server listening on http://localhost%s", server.Addr)
@@ -55,13 +70,16 @@ func run() error {
 	return nil
 }
 
-func newHandler(client *ent.Client) http.Handler {
+func newHandler(client *ent.Client, storage *storage.NeonStorage) (http.Handler) {
 	rpcServer := connect.NewServer()
 	accountv1connect.RegisterAccountServiceHandler(
 		rpcServer,
 		accountservice.New(client),
 	)
-
+	userv1connect.RegisterUserServiceHandler(
+		rpcServer, 
+		userservice.New(client, storage),
+	)
 	mux := http.NewServeMux()
 	connecthttp.Mount(mux, rpcServer)
 	return mux

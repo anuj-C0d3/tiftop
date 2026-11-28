@@ -27,7 +27,8 @@ type UserRole int32
 const (
 	UserRole_CUSTOMER UserRole = 0
 	UserRole_PARTNER  UserRole = 1
-	UserRole_RIDER    UserRole = 2
+	UserRole_ADMIN    UserRole = 2
+	UserRole_RIDER    UserRole = 3
 )
 
 // Enum value maps for UserRole.
@@ -35,12 +36,14 @@ var (
 	UserRole_name = map[int32]string{
 		0: "CUSTOMER",
 		1: "PARTNER",
-		2: "RIDER",
+		2: "ADMIN",
+		3: "RIDER",
 	}
 	UserRole_value = map[string]int32{
 		"CUSTOMER": 0,
 		"PARTNER":  1,
-		"RIDER":    2,
+		"ADMIN":    2,
+		"RIDER":    3,
 	}
 )
 
@@ -72,16 +75,16 @@ func (UserRole) EnumDescriptor() ([]byte, []int) {
 }
 
 type User struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	FirstName     string                 `protobuf:"bytes,2,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
-	LastName      string                 `protobuf:"bytes,3,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
-	Phone         string                 `protobuf:"bytes,4,opt,name=phone,proto3" json:"phone,omitempty"`
-	Email         string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
-	Role          UserRole               `protobuf:"varint,6,opt,name=role,proto3,enum=user.v1.UserRole" json:"role,omitempty"`
-	Profile       *ProfilePicture        `protobuf:"bytes,7,opt,name=profile,proto3,oneof" json:"profile,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	FirstName         string                 `protobuf:"bytes,2,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
+	LastName          string                 `protobuf:"bytes,3,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	Phone             string                 `protobuf:"bytes,4,opt,name=phone,proto3" json:"phone,omitempty"`
+	Email             string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
+	Role              UserRole               `protobuf:"varint,6,opt,name=role,proto3,enum=user.v1.UserRole" json:"role,omitempty"`
+	ProfilePictureUrl *string                `protobuf:"bytes,7,opt,name=profile_picture_url,json=profilePictureUrl,proto3,oneof" json:"profile_picture_url,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *User) Reset() {
@@ -156,11 +159,11 @@ func (x *User) GetRole() UserRole {
 	return UserRole_CUSTOMER
 }
 
-func (x *User) GetProfile() *ProfilePicture {
-	if x != nil {
-		return x.Profile
+func (x *User) GetProfilePictureUrl() string {
+	if x != nil && x.ProfilePictureUrl != nil {
+		return *x.ProfilePictureUrl
 	}
-	return nil
+	return ""
 }
 
 type ProfilePicture struct {
@@ -223,6 +226,7 @@ type CreateUserRequest struct {
 	Email         string                 `protobuf:"bytes,4,opt,name=email,proto3" json:"email,omitempty"`
 	Profile       *ProfilePicture        `protobuf:"bytes,5,opt,name=profile,proto3,oneof" json:"profile,omitempty"`
 	Role          UserRole               `protobuf:"varint,6,opt,name=role,proto3,enum=user.v1.UserRole" json:"role,omitempty"`
+	Password      string                 `protobuf:"bytes,7,opt,name=password,proto3" json:"password,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -299,6 +303,13 @@ func (x *CreateUserRequest) GetRole() UserRole {
 	return UserRole_CUSTOMER
 }
 
+func (x *CreateUserRequest) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
 type UpdateUserRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -306,6 +317,7 @@ type UpdateUserRequest struct {
 	LastName      *string                `protobuf:"bytes,3,opt,name=last_name,json=lastName,proto3,oneof" json:"last_name,omitempty"`
 	Phone         *string                `protobuf:"bytes,4,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
 	Profile       *ProfilePicture        `protobuf:"bytes,5,opt,name=profile,proto3,oneof" json:"profile,omitempty"`
+	Password      *string                `protobuf:"bytes,6,opt,name=password,proto3,oneof" json:"password,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -375,6 +387,13 @@ func (x *UpdateUserRequest) GetProfile() *ProfilePicture {
 	return nil
 }
 
+func (x *UpdateUserRequest) GetPassword() string {
+	if x != nil && x.Password != nil {
+		return *x.Password
+	}
+	return ""
+}
+
 type DeleteUserRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -423,7 +442,7 @@ var File_proto_user_v1_user_proto protoreflect.FileDescriptor
 
 const file_proto_user_v1_user_proto_rawDesc = "" +
 	"\n" +
-	"\x18proto/user/v1/user.proto\x12\auser.v1\x1a\x1bgoogle/protobuf/empty.proto\"\xe9\x01\n" +
+	"\x18proto/user/v1/user.proto\x12\auser.v1\x1a\x1bgoogle/protobuf/empty.proto\"\xf2\x01\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -431,14 +450,13 @@ const file_proto_user_v1_user_proto_rawDesc = "" +
 	"\tlast_name\x18\x03 \x01(\tR\blastName\x12\x14\n" +
 	"\x05phone\x18\x04 \x01(\tR\x05phone\x12\x14\n" +
 	"\x05email\x18\x05 \x01(\tR\x05email\x12%\n" +
-	"\x04role\x18\x06 \x01(\x0e2\x11.user.v1.UserRoleR\x04role\x126\n" +
-	"\aprofile\x18\a \x01(\v2\x17.user.v1.ProfilePictureH\x00R\aprofile\x88\x01\x01B\n" +
-	"\n" +
-	"\b_profile\"T\n" +
+	"\x04role\x18\x06 \x01(\x0e2\x11.user.v1.UserRoleR\x04role\x123\n" +
+	"\x13profile_picture_url\x18\a \x01(\tH\x00R\x11profilePictureUrl\x88\x01\x01B\x16\n" +
+	"\x14_profile_picture_url\"T\n" +
 	"\x0eProfilePicture\x12\x1f\n" +
 	"\vimage_bytes\x18\x01 \x01(\fR\n" +
 	"imageBytes\x12!\n" +
-	"\fcontent_type\x18\x02 \x01(\tR\vcontentType\"\xe6\x01\n" +
+	"\fcontent_type\x18\x02 \x01(\tR\vcontentType\"\x82\x02\n" +
 	"\x11CreateUserRequest\x12\x1d\n" +
 	"\n" +
 	"first_name\x18\x01 \x01(\tR\tfirstName\x12\x1b\n" +
@@ -446,28 +464,32 @@ const file_proto_user_v1_user_proto_rawDesc = "" +
 	"\x05phone\x18\x03 \x01(\tR\x05phone\x12\x14\n" +
 	"\x05email\x18\x04 \x01(\tR\x05email\x126\n" +
 	"\aprofile\x18\x05 \x01(\v2\x17.user.v1.ProfilePictureH\x00R\aprofile\x88\x01\x01\x12%\n" +
-	"\x04role\x18\x06 \x01(\x0e2\x11.user.v1.UserRoleR\x04roleB\n" +
+	"\x04role\x18\x06 \x01(\x0e2\x11.user.v1.UserRoleR\x04role\x12\x1a\n" +
+	"\bpassword\x18\a \x01(\tR\bpasswordB\n" +
 	"\n" +
-	"\b_profile\"\xef\x01\n" +
+	"\b_profile\"\x9d\x02\n" +
 	"\x11UpdateUserRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\n" +
 	"first_name\x18\x02 \x01(\tH\x00R\tfirstName\x88\x01\x01\x12 \n" +
 	"\tlast_name\x18\x03 \x01(\tH\x01R\blastName\x88\x01\x01\x12\x19\n" +
 	"\x05phone\x18\x04 \x01(\tH\x02R\x05phone\x88\x01\x01\x126\n" +
-	"\aprofile\x18\x05 \x01(\v2\x17.user.v1.ProfilePictureH\x03R\aprofile\x88\x01\x01B\r\n" +
+	"\aprofile\x18\x05 \x01(\v2\x17.user.v1.ProfilePictureH\x03R\aprofile\x88\x01\x01\x12\x1f\n" +
+	"\bpassword\x18\x06 \x01(\tH\x04R\bpassword\x88\x01\x01B\r\n" +
 	"\v_first_nameB\f\n" +
 	"\n" +
 	"_last_nameB\b\n" +
 	"\x06_phoneB\n" +
 	"\n" +
-	"\b_profile\"#\n" +
+	"\b_profileB\v\n" +
+	"\t_password\"#\n" +
 	"\x11DeleteUserRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id*0\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id*;\n" +
 	"\bUserRole\x12\f\n" +
 	"\bCUSTOMER\x10\x00\x12\v\n" +
 	"\aPARTNER\x10\x01\x12\t\n" +
-	"\x05RIDER\x10\x022\xc1\x01\n" +
+	"\x05ADMIN\x10\x02\x12\t\n" +
+	"\x05RIDER\x10\x032\xc1\x01\n" +
 	"\vUserService\x127\n" +
 	"\n" +
 	"CreateUser\x12\x1a.user.v1.CreateUserRequest\x1a\r.user.v1.User\x127\n" +
@@ -501,21 +523,20 @@ var file_proto_user_v1_user_proto_goTypes = []any{
 }
 var file_proto_user_v1_user_proto_depIdxs = []int32{
 	0, // 0: user.v1.User.role:type_name -> user.v1.UserRole
-	2, // 1: user.v1.User.profile:type_name -> user.v1.ProfilePicture
-	2, // 2: user.v1.CreateUserRequest.profile:type_name -> user.v1.ProfilePicture
-	0, // 3: user.v1.CreateUserRequest.role:type_name -> user.v1.UserRole
-	2, // 4: user.v1.UpdateUserRequest.profile:type_name -> user.v1.ProfilePicture
-	3, // 5: user.v1.UserService.CreateUser:input_type -> user.v1.CreateUserRequest
-	4, // 6: user.v1.UserService.UpdateUser:input_type -> user.v1.UpdateUserRequest
-	5, // 7: user.v1.UserService.DeleteUser:input_type -> user.v1.DeleteUserRequest
-	1, // 8: user.v1.UserService.CreateUser:output_type -> user.v1.User
-	1, // 9: user.v1.UserService.UpdateUser:output_type -> user.v1.User
-	6, // 10: user.v1.UserService.DeleteUser:output_type -> google.protobuf.Empty
-	8, // [8:11] is the sub-list for method output_type
-	5, // [5:8] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	2, // 1: user.v1.CreateUserRequest.profile:type_name -> user.v1.ProfilePicture
+	0, // 2: user.v1.CreateUserRequest.role:type_name -> user.v1.UserRole
+	2, // 3: user.v1.UpdateUserRequest.profile:type_name -> user.v1.ProfilePicture
+	3, // 4: user.v1.UserService.CreateUser:input_type -> user.v1.CreateUserRequest
+	4, // 5: user.v1.UserService.UpdateUser:input_type -> user.v1.UpdateUserRequest
+	5, // 6: user.v1.UserService.DeleteUser:input_type -> user.v1.DeleteUserRequest
+	1, // 7: user.v1.UserService.CreateUser:output_type -> user.v1.User
+	1, // 8: user.v1.UserService.UpdateUser:output_type -> user.v1.User
+	6, // 9: user.v1.UserService.DeleteUser:output_type -> google.protobuf.Empty
+	7, // [7:10] is the sub-list for method output_type
+	4, // [4:7] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_proto_user_v1_user_proto_init() }
